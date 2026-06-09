@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PartyLink</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+:root {
+  --bg: #f8f8f6;
+  --white: #ffffff;
+  --text: #111110;
+  --text-2: #6b6b68;
+  --text-3: #a8a8a5;
+  --border: #e4e4e0;
+  --border-hover: #c8c8c4;
+  --accent: #1a1a18;
+  --accent-soft: #f0f0ec;
+  --tag-bg: #f0f0ec;
+  --tag-text: #444442;
+  --green: #166534;
+  --green-bg: #f0fdf4;
+  --amber: #92400e;
+  --amber-bg: #fffbeb;
+  --blue: #1e40af;
+  --blue-bg: #eff6ff;
+  --red: #991b1b;
+  --nav-h: 60px;
+}
+
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; font-size: 15px; line-height: 1.6; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-size: 1rem; font-weight: 600; letter-spacing: -0.02em;
+  color: var(--text); cursor: pointer; display: flex; align-items: center; gap: 8px;
+}
+.nav-logo .logo-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--text); }
+.nav-links { display: flex; gap: 2px; }
+.nav-link {
+  padding: 6px 14px; border-radius: 6px; font-size: 0.85rem;
+  font-weight: 500; cursor: pointer; color: var(--text-2); transition: all 0.15s;
+  border: 1px solid transparent;
+}
+.nav-link:hover { color: var(--text); background: var(--accent-soft); }
+.nav-link.active { color: var(--text); background: var(--accent-soft); border-color: var(--border); }
+
+/* PAGES */
+.page { display: none; padding-top: var(--nav-h); min-height: 100vh; }
+.page.active { display: block; }
+
+/* BUTTONS */
+.btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 9px 20px; border-radius: 8px; font-size: 0.875rem;
+  font-weight: 500; cursor: pointer; border: none; transition: all 0.15s;
+  font-family: 'Inter', sans-serif;
+}
+.btn-dark { background: var(--text); color: var(--white); }
+.btn-dark:hover { background: #333331; }
+.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+.btn-ghost:hover { border-color: var(--border-hover); background: var(--accent-soft); }
+.btn-sm { padding: 6px 14px; font-size: 0.8rem; }
+
+/* PAGE HEADER */
+.page-header {
+  padding: 48px 48px 32px;
+  border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+.page-header h1 { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.03em; }
+.page-header p { color: var(--text-2); margin-top: 4px; font-size: 0.9rem; }
+.page-content { max-width: 1080px; margin: 0 auto; padding: 40px 48px; }
+
+/* BREADCRUMB */
+.breadcrumb {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.82rem; color: var(--text-3); margin-bottom: 28px;
+}
+.breadcrumb .crumb { cursor: pointer; transition: color 0.1s; }
+.breadcrumb .crumb:hover { color: var(--text); }
+.breadcrumb .sep { color: var(--border-hover); }
+.breadcrumb .current { color: var(--text-2); }
+
+/* ===== HOME ===== */
+.hero {
+  max-width: 1080px; margin: 0 auto;
+  padding: 96px 48px 80px;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 100px; padding: 5px 14px; margin-bottom: 32px;
+  font-size: 0.78rem; font-weight: 500; color: var(--text-2);
+}
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4rem); font-weight: 600;
+  letter-spacing: -0.04em; line-height: 1.08; max-width: 680px;
+  margin-bottom: 20px; color: var(--text);
+}
+.hero h1 em { font-style: normal; color: var(--text-2); }
+.hero > p {
+  font-size: 1rem; color: var(--text-2); max-width: 480px;
+  line-height: 1.7; margin-bottom: 36px;
+}
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+
+.home-stats {
+  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+  background: var(--white);
+}
+.home-stats-inner {
+  max-width: 1080px; margin: 0 auto; padding: 32px 48px;
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+}
+.stat {
+  padding: 0 32px; border-right: 1px solid var(--border);
+}
+.stat:first-child { padding-left: 0; }
+.stat:last-child { border-right: none; }
+.stat-num { font-size: 1.8rem; font-weight: 600; letter-spacing: -0.04em; color: var(--text); }
+.stat-label { font-size: 0.82rem; color: var(--text-3); margin-top: 2px; }
+
+.home-cats { max-width: 1080px; margin: 0 auto; padding: 64px 48px; }
+.section-eyebrow {
+  font-size: 0.75rem; font-weight: 500; letter-spacing: 0.06em;
+  text-transform: uppercase; color: var(--text-3); margin-bottom: 8px;
+}
+.section-h { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.03em; margin-bottom: 28px; }
+.cats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px,1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+.cat-card {
+  background: var(--white); padding: 24px 20px; cursor: pointer;
+  transition: background 0.15s; display: flex; flex-direction: column; gap: 10px;
+}
+.cat-card:hover { background: var(--accent-soft); }
+.cat-icon-wrap { width: 36px; height: 36px; border-radius: 8px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; color: var(--text); }
+.cat-icon-wrap i { font-size: 18px; }
+.cat-name { font-size: 0.875rem; font-weight: 500; color: var(--text); }
+.cat-count { font-size: 0.78rem; color: var(--text-3); }
+
+/* ===== SERVICES ===== */
+.categories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap: 12px; }
+.category-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 28px 24px; cursor: pointer;
+  transition: all 0.15s;
+}
+.category-card:hover { border-color: var(--border-hover); box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
+.category-card .icon-wrap { width: 44px; height: 44px; border-radius: 10px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: var(--text); }
+.category-card .icon-wrap i { font-size: 22px; }
+.category-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+.category-card p { font-size: 0.82rem; color: var(--text-2); line-height: 1.5; }
+.category-card .pill { display: inline-block; margin-top: 14px; padding: 3px 10px; background: var(--tag-bg); border-radius: 100px; font-size: 0.75rem; color: var(--tag-text); font-weight: 500; }
+
+.service-types-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); gap: 10px; }
+.stype-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 10px; padding: 20px 16px; cursor: pointer;
+  transition: all 0.15s; display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center;
+}
+.stype-card:hover { border-color: var(--border-hover); background: var(--accent-soft); }
+.stype-card i { font-size: 22px; color: var(--text); }
+.stype-card span { font-size: 0.85rem; font-weight: 500; color: var(--text); }
+
+.operators-list { display: flex; flex-direction: column; gap: 10px; }
+.operator-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 22px 24px; cursor: pointer;
+  transition: all 0.15s; display: grid;
+  grid-template-columns: 52px 1fr auto; gap: 18px; align-items: start;
+}
+.operator-card:hover { border-color: var(--border-hover); box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.op-avatar {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: var(--accent-soft); border: 1px solid var(--border);
+  font-size: 1.3rem; display: flex; align-items: center; justify-content: center;
+  color: var(--text-2); flex-shrink: 0; font-weight: 500;
+}
+.op-info h3 { font-size: 0.95rem; font-weight: 600; color: var(--text); }
+.op-info .role { font-size: 0.8rem; color: var(--text-2); margin: 3px 0 6px; display: flex; align-items: center; gap: 5px; }
+.op-info .role i { font-size: 14px; }
+.op-info .desc { font-size: 0.82rem; color: var(--text-2); line-height: 1.5; }
+.op-stars { color: #ca8a04; font-size: 0.85rem; display: flex; align-items: center; gap: 4px; }
+.op-stars i { font-size: 14px; }
+.op-reviews { font-size: 0.78rem; color: var(--text-3); margin-left: 2px; }
+.op-right { text-align: right; flex-shrink: 0; }
+.op-price { font-size: 1.3rem; font-weight: 600; letter-spacing: -0.03em; color: var(--text); }
+.op-price span { font-size: 0.75rem; font-weight: 400; color: var(--text-3); }
+.op-btns { display: flex; gap: 7px; margin-top: 10px; justify-content: flex-end; }
+
+/* MODAL */
+.modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 200;
+  background: rgba(0,0,0,0.25); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center; padding: 20px;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 16px; max-width: 680px; width: 100%;
+  max-height: 88vh; overflow-y: auto;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.1);
+}
+.modal-header {
+  padding: 28px 28px 22px;
+  border-bottom: 1px solid var(--border);
+  display: flex; gap: 18px; align-items: flex-start;
+}
+.modal-avatar {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--accent-soft); border: 1px solid var(--border);
+  font-size: 1.5rem; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: var(--text-2); font-weight: 500;
+}
+.modal-header-info { flex: 1; }
+.modal-header-info h2 { font-size: 1.15rem; font-weight: 600; letter-spacing: -0.02em; }
+.modal-header-info .role { font-size: 0.82rem; color: var(--text-2); margin: 4px 0; display: flex; align-items: center; gap: 5px; }
+.modal-body { padding: 24px 28px; }
+.modal-section { margin-bottom: 24px; }
+.modal-section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-3); margin-bottom: 10px; }
+.modal-section p { font-size: 0.88rem; color: var(--text-2); line-height: 1.7; }
+.video-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.video-placeholder {
+  background: var(--accent-soft); border: 1px solid var(--border);
+  border-radius: 10px; height: 130px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  color: var(--text-3); font-size: 0.8rem; gap: 8px; cursor: pointer; transition: background 0.15s;
+}
+.video-placeholder:hover { background: #e8e8e4; }
+.video-placeholder i { font-size: 24px; color: var(--text-2); }
+.modal-actions {
+  padding: 20px 28px; border-top: 1px solid var(--border);
+  display: flex; gap: 10px; align-items: center;
+}
+.modal-close {
+  background: none; border: none; color: var(--text-3); cursor: pointer;
+  padding: 6px; border-radius: 6px; display: flex; transition: all 0.15s;
+  margin-left: auto;
+}
+.modal-close:hover { color: var(--text); background: var(--accent-soft); }
+.modal-close i { font-size: 18px; }
+.fav-btn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text-3); border-radius: 8px; padding: 8px 12px;
+  cursor: pointer; font-size: 1rem; transition: all 0.15s;
+  display: flex; align-items: center;
+}
+.fav-btn:hover { border-color: var(--border-hover); color: var(--text); }
+.fav-btn.active { border-color: #fca5a5; color: #dc2626; background: #fff5f5; }
+.fav-btn i { font-size: 18px; }
+.wishlist-btn {
+  background: transparent; border: 1px solid var(--border);
+  color: var(--text-2); border-radius: 8px; padding: 8px 14px;
+  cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.82rem; font-weight: 500;
+  display: flex; align-items: center; gap: 6px; transition: all 0.15s;
+}
+.wishlist-btn:hover { border-color: var(--border-hover); background: var(--accent-soft); }
+.wishlist-btn i { font-size: 15px; }
+
+/* TAGS */
+.tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  background: var(--tag-bg); border-radius: 100px; padding: 3px 10px;
+  font-size: 0.75rem; color: var(--tag-text); font-weight: 500;
+}
+
+/* FILTERS */
+.filters-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; align-items: center; }
+.filter-btn {
+  padding: 6px 14px; border-radius: 100px; font-size: 0.82rem;
+  font-weight: 500; cursor: pointer; transition: all 0.15s;
+  background: var(--white); border: 1px solid var(--border); color: var(--text-2);
+  display: flex; align-items: center; gap: 6px;
+}
+.filter-btn i { font-size: 14px; }
+.filter-btn:hover, .filter-btn.active { background: var(--text); color: var(--white); border-color: var(--text); }
+
+/* TABS */
+.section-tabs { display: flex; gap: 4px; margin-bottom: 28px; border-bottom: 1px solid var(--border); padding-bottom: 0; }
+.tab {
+  padding: 10px 18px; font-size: 0.875rem; font-weight: 500; cursor: pointer;
+  color: var(--text-3); transition: all 0.15s; border-bottom: 2px solid transparent;
+  margin-bottom: -1px; display: flex; align-items: center; gap: 7px;
+}
+.tab i { font-size: 15px; }
+.tab.active { color: var(--text); border-bottom-color: var(--text); }
+.tab:hover:not(.active) { color: var(--text-2); }
+
+/* FAV / HISTORY CARDS */
+.fav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.fav-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px;
+}
+.fav-op-row { display: flex; gap: 14px; align-items: center; }
+.fav-avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--border); font-size: 1.1rem; display: flex; align-items: center; justify-content: center; color: var(--text-2); font-weight: 500; }
+.fav-name { font-size: 0.9rem; font-weight: 600; }
+.fav-role { font-size: 0.78rem; color: var(--text-2); margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+.fav-role i { font-size: 13px; }
+.fav-meta { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); }
+.fav-price { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.02em; }
+.hired-date { font-size: 0.75rem; color: var(--text-3); margin-top: 2px; display: flex; align-items: center; gap: 4px; }
+.hired-date i { font-size: 12px; }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 3px 9px; border-radius: 100px; font-size: 0.72rem; font-weight: 600; }
+.badge i { font-size: 12px; }
+.badge-red { background: #fff5f5; color: #dc2626; }
+.badge-purple { background: #f5f3ff; color: #7c3aed; }
+
+/* WISHLIST */
+.wishlist-list { display: flex; flex-direction: column; gap: 10px; }
+.wish-card {
+  background: var(--white); border: 1px solid var(--border);
+  border-radius: 12px; padding: 20px 24px;
+  display: grid; grid-template-columns: 48px 1fr auto; gap: 16px; align-items: center;
+}
+.wish-avatar { width: 48px; height: 48px; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--border); font-size: 1.1rem; display: flex; align-items: center; justify-content: center; color: var(--text-2); font-weight: 500; }
+.wish-name { font-size: 0.9rem; font-weight: 600; }
+.wish-role { font-size: 0.78rem; color: var(--text-2); display: flex; align-items: center; gap: 4px; margin-top: 3px; }
+.wish-role i { font-size: 13px; }
+.wish-date { font-size: 0.75rem; color: var(--text-3); margin-top: 4px; display: flex; align-items: center; gap: 4px; }
+.wish-date i { font-size: 12px; }
+.wish-right { text-align: right; }
+.wish-price { font-size: 1rem; font-weight: 600; letter-spacing: -0.02em; }
+.status-badge {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 100px; font-size: 0.75rem; font-weight: 600;
+  margin-top: 8px;
+}
+.status-badge i { font-size: 13px; }
+.s-pending { background: #fffbeb; color: #92400e; }
+.s-processing { background: #eff6ff; color: #1e40af; }
+.s-paid { background: #f0fdf4; color: #166534; }
+
+/* ABOUT */
+.about-hero { max-width: 720px; margin: 0 auto; padding: 80px 48px 60px; }
+.about-hero h1 { font-size: 2.4rem; font-weight: 600; letter-spacing: -0.04em; margin-bottom: 18px; }
+.about-hero p { font-size: 1rem; color: var(--text-2); line-height: 1.8; }
+.about-features { max-width: 1080px; margin: 0 auto; padding: 0 48px 64px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px,1fr)); gap: 12px; }
+.feature-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 28px 24px; }
+.feature-icon-wrap { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; margin-bottom: 16px; color: var(--text); }
+.feature-icon-wrap i { font-size: 20px; }
+.feature-card h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 8px; }
+.feature-card p { font-size: 0.83rem; color: var(--text-2); line-height: 1.6; }
+.about-team { max-width: 1080px; margin: 0 auto; padding: 0 48px 80px; border-top: 1px solid var(--border); padding-top: 48px; }
+.team-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap: 12px; margin-top: 24px; }
+.team-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 24px 16px; text-align: center; }
+.team-avatar-wrap { width: 52px; height: 52px; border-radius: 50%; background: var(--accent-soft); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+.team-avatar-wrap i { font-size: 22px; color: var(--text-2); }
+.team-name { font-size: 0.875rem; font-weight: 600; }
+.team-role { font-size: 0.78rem; color: var(--text-3); margin-top: 3px; }
+
+/* EMPTY STATE */
+.empty-state { text-align: center; padding: 72px 40px; color: var(--text-3); }
+.empty-state i { font-size: 36px; margin-bottom: 14px; display: block; color: var(--border-hover); }
+.empty-state h3 { font-size: 1rem; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+.empty-state p { font-size: 0.85rem; }
+
+/* TOAST */
+.toast {
+  position: fixed; bottom: 24px; right: 24px; z-index: 999;
+  background: var(--text); color: var(--white);
+  border-radius: 10px; padding: 12px 18px;
+  font-size: 0.85rem; display: none;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.15);
+  display: none; align-items: center; gap: 8px;
+}
+.toast i { font-size: 16px; }
+
+/* DIVIDER */
+.divider { border: none; border-top: 1px solid var(--border); margin: 0; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">
+    <div class="logo-dot"></div>
+    PartyLink
+  </div>
+  <div class="nav-links">
+    <div class="nav-link active" onclick="showPage('home')">Início</div>
+    <div class="nav-link" onclick="showPage('servicos')">Serviços</div>
+    <div class="nav-link" onclick="showPage('operadores')">Operadores</div>
+    <div class="nav-link" onclick="showPage('favoritos')">Favoritos</div>
+    <div class="nav-link" onclick="showPage('wishlist')">Lista de Desejos</div>
+    <div class="nav-link" onclick="showPage('sobre')">Sobre</div>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow">
+      <i class="ti ti-sparkles" style="font-size:14px;color:#ca8a04" aria-hidden="true"></i>
+      Mais de 2.000 profissionais disponíveis
+    </div>
+    <h1>Animação e serviços<br><em>para cada festa</em></h1>
+    <p>Encontra barmen, palhaços, cozinheiros e muito mais. Reserva em minutos, celebra para sempre.</p>
+    <div class="hero-btns">
+      <button class="btn btn-dark" onclick="showPage('servicos')">
+        <i class="ti ti-search" aria-hidden="true"></i> Explorar serviços
+      </button>
+      <button class="btn btn-ghost" onclick="showPage('operadores')">
+        Ver operadores <i class="ti ti-arrow-right" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+
+  <div class="home-stats">
+    <div class="home-stats-inner">
+      <div class="stat"><div class="stat-num">2.400+</div><div class="stat-label">Profissionais</div></div>
+      <div class="stat"><div class="stat-num">18.000+</div><div class="stat-label">Eventos realizados</div></div>
+      <div class="stat"><div class="stat-num">4.9</div><div class="stat-label">Avaliação média</div></div>
+      <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Clientes satisfeitos</div></div>
+    </div>
+  </div>
+
+  <div class="home-cats">
+    <div class="section-eyebrow">Categorias</div>
+    <div class="section-h">Para cada tipo de evento</div>
+    <div class="cats-grid">
+      <div class="cat-card" onclick="showPage('servicos')"><div class="cat-icon-wrap"><i class="ti ti-diamond" aria-hidden="true"></i></div><div class="cat-name">Casamentos</div><div class="cat-count">340 profissionais</div></div>
+      <div class="cat-card" onclick="showPage('servicos')"><div class="cat-icon-wrap"><i class="ti ti-baby-carriage" aria-hidden="true"></i></div><div class="cat-name">Batizados</div><div class="cat-count">180 profissionais</div></div>
+      <div class="cat-card" onclick="showPage('servicos')"><div class="cat-icon-wrap"><i class="ti ti-cake" aria-hidden="true"></i></div><div class="cat-name">Festas de anos</div><div class="cat-count">520 profissionais</div></div>
+      <div class="cat-card" onclick="showPage('servicos')"><div class="cat-icon-wrap"><i class="ti ti-school" aria-hidden="true"></i></div><div class="cat-name">Formaturas</div><div class="cat-count">210 profissionais</div></div>
+      <div class="cat-card" onclick="showPage('servicos')"><div class="cat-icon-wrap"><i class="ti ti-building" aria-hidden="true"></i></div><div class="cat-name">Eventos corporativos</div><div class="cat-count">290 profissionais</div></div>
+      <div class="cat-card" onclick="showPage('servicos')"><div class="cat-icon-wrap"><i class="ti ti-confetti" aria-hidden="true"></i></div><div class="cat-name">Festas temáticas</div><div class="cat-count">160 profissionais</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- SERVIÇOS -->
+<div id="page-servicos" class="page">
+  <div class="page-header">
+    <h1>Serviços</h1>
+    <p>Escolhe o tipo de evento e encontra os melhores profissionais</p>
+  </div>
+  <div class="page-content">
+
+    <div id="view-categories">
+      <div class="breadcrumb"><span class="current">Serviços</span></div>
+      <div class="categories-grid">
+        <div class="category-card" onclick="showServiceTypes('diamond','Casamentos')"><div class="icon-wrap"><i class="ti ti-diamond" aria-hidden="true"></i></div><h3>Casamentos</h3><p>Do open bar ao entretenimento, torna o teu casamento perfeito</p><div class="pill">340 profissionais</div></div>
+        <div class="category-card" onclick="showServiceTypes('baby-carriage','Batizados')"><div class="icon-wrap"><i class="ti ti-baby-carriage" aria-hidden="true"></i></div><h3>Batizados</h3><p>Animação e serviços especiais para celebrar o novo membro da família</p><div class="pill">180 profissionais</div></div>
+        <div class="category-card" onclick="showServiceTypes('cake','Festas de anos')"><div class="icon-wrap"><i class="ti ti-cake" aria-hidden="true"></i></div><h3>Festas de anos</h3><p>Festas inesquecíveis para todas as idades</p><div class="pill">520 profissionais</div></div>
+        <div class="category-card" onclick="showServiceTypes('school','Formaturas')"><div class="icon-wrap"><i class="ti ti-school" aria-hidden="true"></i></div><h3>Formaturas</h3><p>Celebra a conquista com estilo e animação de qualidade</p><div class="pill">210 profissionais</div></div>
+        <div class="category-card" onclick="showServiceTypes('building','Eventos corporativos')"><div class="icon-wrap"><i class="ti ti-building" aria-hidden="true"></i></div><h3>Eventos corporativos</h3><p>Team buildings, conferências e festas de empresa</p><div class="pill">290 profissionais</div></div>
+        <div class="category-card" onclick="showServiceTypes('confetti','Festas temáticas')"><div class="icon-wrap"><i class="ti ti-confetti" aria-hidden="true"></i></div><h3>Festas temáticas</h3><p>Animadores e decoradores especializados em temas</p><div class="pill">160 profissionais</div></div>
+        <div class="category-card" onclick="showServiceTypes('home','Festas privadas')"><div class="icon-wrap"><i class="ti ti-home" aria-hidden="true"></i></div><h3>Festas privadas</h3><p>Serviços para reuniões íntimas e festas em casa</p><div class="pill">380 profissionais</div></div>
+        <div class="category-card" onclick="showServiceTypes('flag','Feiras e mercados')"><div class="icon-wrap"><i class="ti ti-flag" aria-hidden="true"></i></div><h3>Feiras e mercados</h3><p>Animadores de rua, artistas e performers</p><div class="pill">95 profissionais</div></div>
+      </div>
+    </div>
+
+    <div id="view-service-types" style="display:none">
+      <div class="breadcrumb">
+        <span class="crumb" onclick="showCategoriesView()">Serviços</span>
+        <span class="sep"><i class="ti ti-chevron-right" style="font-size:12px" aria-hidden="true"></i></span>
+        <span class="current" id="breadcrumb-cat"></span>
+      </div>
+      <div class="section-h" id="service-type-title"></div>
+      <div class="service-types-grid">
+        <div class="stype-card" onclick="showOperatorsList('Bartender')"><i class="ti ti-glass-full" aria-hidden="true"></i><span>Bartender</span></div>
+        <div class="stype-card" onclick="showOperatorsList('Palhaço')"><i class="ti ti-mood-happy" aria-hidden="true"></i><span>Palhaço</span></div>
+        <div class="stype-card" onclick="showOperatorsList('Cozinheiro')"><i class="ti ti-soup" aria-hidden="true"></i><span>Cozinheiro</span></div>
+        <div class="stype-card" onclick="showOperatorsList('Mágico')"><i class="ti ti-wand" aria-hidden="true"></i><span>Mágico</span></div>
+        <div class="stype-card" onclick="showOperatorsList('DJ')"><i class="ti ti-headphones" aria-hidden="true"></i><span>DJ</span></div>
+        <div class="stype-card" onclick="showOperatorsList('Fotógrafo')"><i class="ti ti-camera" aria-hidden="true"></i><span>Fotógrafo</span></div>
+        <div class="stype-card" onclick="showOperatorsList('Animador')"><i class="ti ti-masks-theater" aria-hidden="true"></i><span>Animador</span></div>
+        <div class="stype-card" onclick="showOperatorsList('Limpeza')"><i class="ti ti-vacuum-cleaner" aria-hidden="true"></i><span>Limpeza</span></div>
+        <div class="stype-card" onclick="showOperatorsList('Decorador')"><i class="ti ti-palette" aria-hidden="true"></i><span>Decorador</span></div>
+        <div class="stype-card" onclick="showOperatorsList('Segurança')"><i class="ti ti-shield" aria-hidden="true"></i><span>Segurança</span></div>
+      </div>
+    </div>
+
+    <div id="view-operators" style="display:none">
+      <div class="breadcrumb">
+        <span class="crumb" onclick="showCategoriesView()">Serviços</span>
+        <span class="sep"><i class="ti ti-chevron-right" style="font-size:12px" aria-hidden="true"></i></span>
+        <span class="crumb" id="breadcrumb-cat2" onclick="goBackToTypes()"></span>
+        <span class="sep"><i class="ti ti-chevron-right" style="font-size:12px" aria-hidden="true"></i></span>
+        <span class="current" id="breadcrumb-type"></span>
+      </div>
+      <div class="section-h" id="operators-title"></div>
+      <div class="operators-list" id="operators-list-container"></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- OPERADORES -->
+<div id="page-operadores" class="page">
+  <div class="page-header">
+    <h1>Operadores</h1>
+    <p>Todos os profissionais disponíveis na plataforma</p>
+  </div>
+  <div class="page-content">
+    <div class="filters-bar">
+      <button class="filter-btn active" onclick="filterOps(this,'Todos')">Todos</button>
+      <button class="filter-btn" onclick="filterOps(this,'Bartender')"><i class="ti ti-glass-full" aria-hidden="true"></i> Bartender</button>
+      <button class="filter-btn" onclick="filterOps(this,'Palhaço')"><i class="ti ti-mood-happy" aria-hidden="true"></i> Palhaço</button>
+      <button class="filter-btn" onclick="filterOps(this,'Cozinheiro')"><i class="ti ti-soup" aria-hidden="true"></i> Cozinheiro</button>
+      <button class="filter-btn" onclick="filterOps(this,'DJ')"><i class="ti ti-headphones" aria-hidden="true"></i> DJ</button>
+      <button class="filter-btn" onclick="filterOps(this,'Mágico')"><i class="ti ti-wand" aria-hidden="true"></i> Mágico</button>
+      <button class="filter-btn" onclick="filterOps(this,'Fotógrafo')"><i class="ti ti-camera" aria-hidden="true"></i> Fotógrafo</button>
+    </div>
+    <div class="operators-list" id="all-operators-list"></div>
+  </div>
+</div>
+
+<!-- FAVORITOS -->
+<div id="page-favoritos" class="page">
+  <div class="page-header">
+    <h1>Favoritos</h1>
+    <p>Os teus operadores guardados e historial de contratações</p>
+  </div>
+  <div class="page-content">
+    <div class="section-tabs">
+      <div class="tab active" onclick="showFavTab(this,'fav-saved')"><i class="ti ti-heart" aria-hidden="true"></i> Favoritos</div>
+      <div class="tab" onclick="showFavTab(this,'fav-history')"><i class="ti ti-clock" aria-hidden="true"></i> Historial</div>
+    </div>
+    <div id="fav-saved" class="fav-tab-content"><div class="fav-grid" id="fav-saved-grid"></div></div>
+    <div id="fav-history" class="fav-tab-content" style="display:none"><div class="fav-grid" id="fav-history-grid"></div></div>
+  </div>
+</div>
+
+<!-- WISHLIST -->
+<div id="page-wishlist" class="page">
+  <div class="page-header">
+    <h1>Lista de desejos</h1>
+    <p>Acompanha o estado dos teus pedidos e reservas</p>
+  </div>
+  <div class="page-content">
+    <div class="wishlist-list" id="wishlist-list-container"></div>
+  </div>
+</div>
+
+<!-- SOBRE -->
+<div id="page-sobre" class="page">
+  <div class="about-hero">
+    <div class="section-eyebrow">Sobre a plataforma</div>
+    <h1>A missão da PartyLink</h1>
+    <p>Somos a plataforma portuguesa líder na ligação entre clientes e profissionais de animação e serviços para eventos. Fundada em 2021, já facilitámos mais de 18.000 eventos em todo o país — desde batizados íntimos a casamentos de luxo.</p>
+  </div>
+  <div class="about-features">
+    <div class="feature-card"><div class="feature-icon-wrap"><i class="ti ti-search" aria-hidden="true"></i></div><h3>Pesquisa inteligente</h3><p>Filtra por tipo de serviço, localização, preço e avaliação para encontrar exactamente o que precisas.</p></div>
+    <div class="feature-card"><div class="feature-icon-wrap"><i class="ti ti-star" aria-hidden="true"></i></div><h3>Avaliações verificadas</h3><p>Todas as avaliações são feitas por clientes reais. Sem reviews falsas, sem surpresas.</p></div>
+    <div class="feature-card"><div class="feature-icon-wrap"><i class="ti ti-lock" aria-hidden="true"></i></div><h3>Pagamento seguro</h3><p>Encriptação de ponta a ponta em todos os pagamentos. Paga com total tranquilidade.</p></div>
+    <div class="feature-card"><div class="feature-icon-wrap"><i class="ti ti-message" aria-hidden="true"></i></div><h3>Suporte 24/7</h3><p>A nossa equipa está disponível a qualquer hora para garantir a tua satisfação.</p></div>
+    <div class="feature-card"><div class="feature-icon-wrap"><i class="ti ti-file-text" aria-hidden="true"></i></div><h3>Contratos digitais</h3><p>Todos os acordos formalizados digitalmente, protegendo o cliente e o operador.</p></div>
+    <div class="feature-card"><div class="feature-icon-wrap"><i class="ti ti-target" aria-hidden="true"></i></div><h3>Match perfeito</h3><p>O nosso sistema sugere os profissionais mais adequados ao teu evento e orçamento.</p></div>
+  </div>
+  <div class="about-team">
+    <div class="section-eyebrow">Equipa</div>
+    <div class="section-h">Quem está por trás da plataforma</div>
+    <div class="team-grid">
+      <div class="team-card"><div class="team-avatar-wrap"><i class="ti ti-user" aria-hidden="true"></i></div><div class="team-name">Ana Ferreira</div><div class="team-role">CEO & Co-fundadora</div></div>
+      <div class="team-card"><div class="team-avatar-wrap"><i class="ti ti-code" aria-hidden="true"></i></div><div class="team-name">Miguel Santos</div><div class="team-role">CTO</div></div>
+      <div class="team-card"><div class="team-avatar-wrap"><i class="ti ti-pencil" aria-hidden="true"></i></div><div class="team-name">Inês Costa</div><div class="team-role">Design Lead</div></div>
+      <div class="team-card"><div class="team-avatar-wrap"><i class="ti ti-device-mobile" aria-hidden="true"></i></div><div class="team-name">Rui Oliveira</div><div class="team-role">Produto</div></div>
+      <div class="team-card"><div class="team-avatar-wrap"><i class="ti ti-users" aria-hidden="true"></i></div><div class="team-name">Sofia Mendes</div><div class="team-role">Parcerias</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="operator-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-avatar" id="modal-avatar"></div>
+      <div class="modal-header-info">
+        <h2 id="modal-name"></h2>
+        <div class="role" id="modal-role"></div>
+        <div class="op-stars" id="modal-stars"></div>
+        <div style="margin-top:10px;" id="modal-tags"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()" aria-label="Fechar"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="modal-section">
+        <div class="modal-section-label">Sobre</div>
+        <p id="modal-desc"></p>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Vídeos ilustrativos</div>
+        <div class="video-grid">
+          <div class="video-placeholder"><i class="ti ti-player-play" aria-hidden="true"></i><span>Apresentação – 2 min</span></div>
+          <div class="video-placeholder"><i class="ti ti-player-play" aria-hidden="true"></i><span>Evento ao vivo – 5 min</span></div>
+        </div>
+      </div>
+      <div class="modal-section">
+        <div class="modal-section-label">Disponibilidade</div>
+        <p id="modal-avail" style="color:var(--text)"></p>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <div>
+        <div class="op-price" id="modal-price"></div>
+        <div style="font-size:0.75rem;color:var(--text-3)">por hora</div>
+      </div>
+      <button class="btn btn-dark btn-sm" style="margin-left:16px" onclick="addToWishlist()">
+        <i class="ti ti-calendar-plus" aria-hidden="true"></i> Contratar
+      </button>
+      <button class="wishlist-btn" onclick="addToWishlist()">
+        <i class="ti ti-bookmark-plus" aria-hidden="true"></i> Lista de desejos
+      </button>
+      <button class="fav-btn" id="modal-fav-btn" onclick="toggleModalFav()" aria-label="Favorito">
+        <i class="ti ti-heart" id="modal-fav-icon"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"><i class="ti ti-check" aria-hidden="true"></i><span id="toast-msg"></span></div>
+
+<script>
+const roleIcons = {
+  'Bartender':'ti-glass-full','Palhaço':'ti-mood-happy','Cozinheiro':'ti-soup',
+  'Mágico':'ti-wand','DJ':'ti-headphones','Fotógrafo':'ti-camera',
+  'Animador':'ti-masks-theater','Limpeza':'ti-vacuum-cleaner','Decorador':'ti-palette','Segurança':'ti-shield'
+};
+
+const operators = [
+  {id:1,name:'Carlos Mendes',role:'Bartender',initials:'CM',price:35,rating:4.9,reviews:127,desc:'Com 8 anos de experiência em bares premium e eventos de luxo, ofereço um serviço de open bar completo com cocktails clássicos e criações exclusivas. Especializado em casamentos e eventos corporativos.',avail:'Disponível fins de semana e feriados. Reserva mínima de 4h.',tags:['Cocktails','Open Bar','Premium','Casamentos']},
+  {id:2,name:'Ana Faria',role:'Palhaço',initials:'AF',price:25,rating:4.7,reviews:89,desc:'Animadora profissional certificada com 5 anos em festas infantis. Repertório completo: malabarismo, magia básica, pintura facial e muito humor para toda a família.',avail:'Disponível todos os dias. Reserva mínima de 2h.',tags:['Infantil','Magia','Malabarismo','Pintura Facial']},
+  {id:3,name:'João Silva',role:'Cozinheiro',initials:'JS',price:45,rating:4.8,reviews:203,desc:'Chef formado pela Escola de Hotelaria de Lisboa com especialização em cozinha mediterrânica e fusion. 12 anos de experiência em catering para eventos de 20 a 500 pessoas.',avail:'Disponível com reserva mínima de 72h de antecedência.',tags:['Catering','Chef','Mediterrânico','Buffet']},
+  {id:4,name:'Ricardo Nunes',role:'DJ',initials:'RN',price:60,rating:5.0,reviews:156,desc:'DJ profissional com residência em vários clubes de Lisboa. Especializado em casamentos, festas privadas e eventos corporativos. Equipamento de som e luzes incluído.',avail:'Disponível 7 dias por semana. Sets mínimos de 3h.',tags:['Música','Luzes','Casamentos','Corporativo']},
+  {id:5,name:'Marta Lopes',role:'Mágico',initials:'ML',price:40,rating:4.6,reviews:74,desc:'Mágica profissional formada em ilusionismo clássico e magia de salão. Espetáculos adaptados a crianças e adultos, com truques de mentalismo e ilusões de grande escala.',avail:'Disponível com reserva de 48h de antecedência.',tags:['Magia','Mentalismo','Ilusionismo','Familiar']},
+  {id:6,name:'Tiago Rocha',role:'Fotógrafo',initials:'TR',price:55,rating:4.9,reviews:312,desc:'Fotógrafo de eventos com mais de 10 anos de experiência. Especializado em casamentos, batizados e eventos corporativos. Álbum digital editado entregue em 7 dias úteis.',avail:'Reservas a partir de 2 semanas de antecedência.',tags:['Casamentos','Álbum Digital','Retratos','Corporativo']},
+  {id:7,name:'Beatriz Costa',role:'Animador',initials:'BC',price:30,rating:4.7,reviews:95,desc:'Atriz e animadora com formação em teatro físico e commedia dell\'arte. Especializada em animação de mesas em jantares-espetáculo e atividades de team building criativo.',avail:'Disponível com 24h de antecedência.',tags:['Teatro','Team Building','Interativo','Adultos']},
+  {id:8,name:'Nuno Carvalho',role:'Bartender',initials:'NC',price:30,rating:4.5,reviews:61,desc:'Bartender certificado pela IBA com especialização em gin tonics e cocktails sem álcool. Perfeito para batizados, festas de anos e eventos que precisem de opções inclusivas.',avail:'Disponível todos os fins de semana. Reserva mínima de 3h.',tags:['Gin','Mocktails','Batizados','Inclusivo']},
+];
+
+let favorites = [1,4];
+let wishlist = [{opId:2,status:'paid',date:'15 mai 2025'},{opId:3,status:'processing',date:'22 jun 2025'}];
+let history = [{opId:6,status:'paid',date:'3 abr 2025'},{opId:1,status:'paid',date:'12 mar 2025'}];
+let currentModal = null;
+let currentCatIcon = '', currentCatName = '';
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const pages = ['home','servicos','operadores','favoritos','wishlist','sobre'];
+  document.querySelectorAll('.nav-link')[pages.indexOf(id)].classList.add('active');
+  if (id==='operadores') renderAllOperators();
+  if (id==='favoritos') renderFavoritos();
+  if (id==='wishlist') renderWishlist();
+  if (id==='servicos') showCategoriesView();
+  window.scrollTo(0,0);
+}
+
+function showCategoriesView() {
+  document.getElementById('view-categories').style.display='block';
+  document.getElementById('view-service-types').style.display='none';
+  document.getElementById('view-operators').style.display='none';
+}
+function showServiceTypes(icon, name) {
+  currentCatIcon=icon; currentCatName=name;
+  document.getElementById('view-categories').style.display='none';
+  document.getElementById('view-service-types').style.display='block';
+  document.getElementById('view-operators').style.display='none';
+  document.getElementById('breadcrumb-cat').textContent=name;
+  document.getElementById('service-type-title').textContent='Tipos de serviço – '+name;
+}
+function goBackToTypes() { showServiceTypes(currentCatIcon, currentCatName); }
+function showOperatorsList(type) {
+  const relevant = operators.filter(o=>o.role===type);
+  const toShow = relevant.length>0 ? relevant : operators.slice(0,4);
+  document.getElementById('view-service-types').style.display='none';
+  document.getElementById('view-operators').style.display='block';
+  document.getElementById('breadcrumb-cat2').textContent=currentCatName;
+  document.getElementById('breadcrumb-type').textContent=type;
+  document.getElementById('operators-title').textContent=type+'s disponíveis';
+  document.getElementById('operators-list-container').innerHTML=toShow.map(opCardHTML).join('');
+}
+
+function opCardHTML(op) {
+  const isFav = favorites.includes(op.id);
+  const icon = roleIcons[op.role] || 'ti-user';
+  return `<div class="operator-card" onclick="openModal(${op.id})">
+    <div class="op-avatar">${op.initials}</div>
+    <div class="op-info">
+      <h3>${op.name}</h3>
+      <div class="role"><i class="ti ${icon}" aria-hidden="true"></i>${op.role}</div>
+      <div class="desc">${op.desc.substring(0,110)}…</div>
+      <div class="op-stars" style="margin-top:8px">
+        <i class="ti ti-star-filled" aria-hidden="true"></i>
+        <span style="font-weight:500">${op.rating}</span>
+        <span class="op-reviews">(${op.reviews} avaliações)</span>
+      </div>
+    </div>
+    <div class="op-right">
+      <div class="op-price">${op.price}€<span>/h</span></div>
+      <div class="op-btns" onclick="event.stopPropagation()">
+        <button class="btn btn-ghost btn-sm" onclick="openModal(${op.id})">Ver perfil</button>
+        <button class="btn btn-ghost btn-sm fav-toggle-${op.id}" style="${isFav?'color:#dc2626;border-color:#fca5a5;background:#fff5f5':''}" onclick="toggleFav(${op.id})" aria-label="Favorito">
+          <i class="ti ${isFav?'ti-heart-filled':'ti-heart'}" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderAllOperators(filter) {
+  const list = filter&&filter!=='Todos' ? operators.filter(o=>o.role===filter) : operators;
+  document.getElementById('all-operators-list').innerHTML = list.map(opCardHTML).join('');
+}
+function filterOps(btn, type) {
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderAllOperators(type);
+}
+
+function openModal(id) {
+  const op = operators.find(o=>o.id===id);
+  currentModal = op;
+  const icon = roleIcons[op.role]||'ti-user';
+  document.getElementById('modal-avatar').textContent = op.initials;
+  document.getElementById('modal-name').textContent = op.name;
+  document.getElementById('modal-role').innerHTML = `<i class="ti ${icon}" aria-hidden="true"></i>${op.role}`;
+  document.getElementById('modal-stars').innerHTML = `<i class="ti ti-star-filled" aria-hidden="true"></i><span style="font-weight:500">${op.rating}</span><span class="op-reviews">&nbsp;·&nbsp;${op.reviews} avaliações</span>`;
+  document.getElementById('modal-desc').textContent = op.desc;
+  document.getElementById('modal-avail').textContent = op.avail;
+  document.getElementById('modal-price').innerHTML = `${op.price}€`;
+  document.getElementById('modal-tags').innerHTML = '<div class="tags">'+op.tags.map(t=>`<span class="tag">${t}</span>`).join('')+'</div>';
+  const isFav = favorites.includes(op.id);
+  const favBtn = document.getElementById('modal-fav-btn');
+  const favIcon = document.getElementById('modal-fav-icon');
+  favBtn.classList.toggle('active', isFav);
+  favIcon.className = 'ti ' + (isFav?'ti-heart-filled':'ti-heart');
+  document.getElementById('operator-modal').classList.add('open');
+}
+function closeModal() { document.getElementById('operator-modal').classList.remove('open'); }
+
+function toggleModalFav() {
+  if (!currentModal) return;
+  toggleFav(currentModal.id);
+  const isFav = favorites.includes(currentModal.id);
+  document.getElementById('modal-fav-btn').classList.toggle('active', isFav);
+  document.getElementById('modal-fav-icon').className = 'ti '+(isFav?'ti-heart-filled':'ti-heart');
+}
+function toggleFav(id) {
+  if (favorites.includes(id)) { favorites=favorites.filter(f=>f!==id); showToast('Removido dos favoritos'); }
+  else { favorites.push(id); showToast('Adicionado aos favoritos'); }
+  document.querySelectorAll('.fav-toggle-'+id).forEach(btn=>{
+    const isFav=favorites.includes(id);
+    btn.style.color=isFav?'#dc2626':''; btn.style.borderColor=isFav?'#fca5a5':''; btn.style.background=isFav?'#fff5f5':'';
+    btn.querySelector('i').className='ti '+(isFav?'ti-heart-filled':'ti-heart');
+  });
+}
+
+function addToWishlist() {
+  if (!currentModal) return;
+  if (!wishlist.find(w=>w.opId===currentModal.id)) {
+    wishlist.push({opId:currentModal.id,status:'processing',date:'Hoje'});
+    showToast('Adicionado à lista de desejos');
+  } else { showToast('Já está na lista de desejos'); }
+  closeModal();
+}
+
+function renderFavoritos() {
+  const favOps = operators.filter(o=>favorites.includes(o.id));
+  const sg = document.getElementById('fav-saved-grid');
+  if (!favOps.length) {
+    sg.innerHTML='<div class="empty-state" style="grid-column:1/-1"><i class="ti ti-heart" aria-hidden="true"></i><h3>Nenhum favorito ainda</h3><p>Explora operadores e clica no coração para guardar</p></div>';
+  } else {
+    sg.innerHTML=favOps.map(op=>{
+      const icon=roleIcons[op.role]||'ti-user';
+      return `<div class="fav-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+          <div class="fav-op-row" style="display:flex;gap:12px;align-items:center">
+            <div class="fav-avatar">${op.initials}</div>
+            <div><div class="fav-name">${op.name}</div><div class="fav-role"><i class="ti ${icon}" aria-hidden="true"></i>${op.role}</div></div>
+          </div>
+          <span class="badge badge-red"><i class="ti ti-heart-filled" aria-hidden="true"></i>Favorito</span>
+        </div>
+        <div class="fav-meta">
+          <div><div class="fav-price">${op.price}€/h</div><div style="display:flex;align-items:center;gap:4px;font-size:0.78rem;color:var(--text-3);margin-top:2px"><i class="ti ti-star-filled" style="font-size:12px;color:#ca8a04" aria-hidden="true"></i>${op.rating} (${op.reviews})</div></div>
+          <button class="btn btn-ghost btn-sm" onclick="openModal(${op.id})">Ver perfil</button>
+        </div>
+      </div>`;}).join('');
+  }
+  const hg = document.getElementById('fav-history-grid');
+  if (!history.length) {
+    hg.innerHTML='<div class="empty-state" style="grid-column:1/-1"><i class="ti ti-clock" aria-hidden="true"></i><h3>Sem historial</h3><p>As tuas contratações anteriores aparecerão aqui</p></div>';
+  } else {
+    hg.innerHTML=history.map(h=>{
+      const op=operators.find(o=>o.id===h.opId); if(!op) return '';
+      const icon=roleIcons[op.role]||'ti-user';
+      return `<div class="fav-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px">
+          <div class="fav-op-row" style="display:flex;gap:12px;align-items:center">
+            <div class="fav-avatar">${op.initials}</div>
+            <div><div class="fav-name">${op.name}</div><div class="fav-role"><i class="ti ${icon}" aria-hidden="true"></i>${op.role}</div></div>
+          </div>
+          <span class="badge badge-purple"><i class="ti ti-check" aria-hidden="true"></i>Contratado</span>
+        </div>
+        <div class="fav-meta">
+          <div><div class="fav-price">${op.price}€/h</div><div class="hired-date"><i class="ti ti-calendar" aria-hidden="true"></i>${h.date}</div></div>
+          <button class="btn btn-ghost btn-sm" onclick="openModal(${op.id})">Contratar novamente</button>
+        </div>
+      </div>`;}).join('');
+  }
+}
+
+function showFavTab(btn, tabId) {
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.fav-tab-content').forEach(t=>t.style.display='none');
+  document.getElementById(tabId).style.display='block';
+}
+
+function renderWishlist() {
+  const c = document.getElementById('wishlist-list-container');
+  if (!wishlist.length) {
+    c.innerHTML='<div class="empty-state"><i class="ti ti-bookmark" aria-hidden="true"></i><h3>Lista de desejos vazia</h3><p>Adiciona operadores à lista para acompanhar os teus pedidos</p></div>';
+    return;
+  }
+  const labels={pending:'Pendente',processing:'Em processo de pagamento',paid:'Pago'};
+  const cls={pending:'s-pending',processing:'s-processing',paid:'s-paid'};
+  const icons={pending:'ti-clock',processing:'ti-credit-card',paid:'ti-circle-check'};
+  c.innerHTML=wishlist.map(w=>{
+    const op=operators.find(o=>o.id===w.opId); if(!op) return '';
+    const icon=roleIcons[op.role]||'ti-user';
+    return `<div class="wish-card">
+      <div class="wish-avatar">${op.initials}</div>
+      <div>
+        <div class="wish-name">${op.name}</div>
+        <div class="wish-role"><i class="ti ${icon}" aria-hidden="true"></i>${op.role}</div>
+        <div class="wish-date"><i class="ti ti-calendar" aria-hidden="true"></i>${w.date}</div>
+      </div>
+      <div class="wish-right">
+        <div class="wish-price">${op.price}€/h</div>
+        <div class="status-badge ${cls[w.status]}"><i class="ti ${icons[w.status]}" aria-hidden="true"></i>${labels[w.status]}</div>
+      </div>
+    </div>`;}).join('');
+}
+
+function showToast(msg) {
+  const t=document.getElementById('toast');
+  document.getElementById('toast-msg').textContent=msg;
+  t.style.display='flex';
+  clearTimeout(window._tt);
+  window._tt=setTimeout(()=>{t.style.display='none';},2500);
+}
+
+document.getElementById('operator-modal').addEventListener('click',function(e){if(e.target===this)closeModal();});
+</script>
+</body>
+</html>
